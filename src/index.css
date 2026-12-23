@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #eef3fa;
+  --surface: #ffffff;
+  --surface-subtle: #f5f8fc;
+  --ink: #17233b;
+  --ink-muted: #4b5d7a;
+  --line: #cfdbea;
+  --line-strong: #b4c6dc;
+  --board: #1f5c4a;
+  --board-deep: #18493b;
+  --board-rail: #a9733f;
+  --chalk: #f4fbf7;
+  --chalk-muted: #c8e3d9;
+  --mark: #ffe27a;
+  --mark-ink: #17233b;
+  --ok-bg: #e7f6ee;
+  --ok-ink: #135d3b;
+  --err-bg: #fdeeee;
+  --err-ink: #8f2424;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1729;
+  --surface: #172236;
+  --surface-subtle: #1d2b44;
+  --ink: #e8eefb;
+  --ink-muted: #9eb0cf;
+  --line: #2a3c5c;
+  --line-strong: #3c537a;
+  --board: #164436;
+  --board-deep: #11352a;
+  --board-rail: #8b5c31;
+  --chalk: #f0f9f5;
+  --chalk-muted: #b6d6c9;
+  --mark: #ffe27a;
+  --mark-ink: #17233b;
+  --ok-bg: #123326;
+  --ok-ink: #7ae2b0;
+  --err-bg: #3b1c20;
+  --err-ink: #ff9c9c;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Rubik', 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-math {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--board);
+    outline-offset: 2px;
+  }
+
+  .dark button:focus-visible,
+  .dark a:focus-visible,
+  .dark input:focus-visible,
+  .dark select:focus-visible {
+    outline-color: var(--mark);
+  }
+}
+
+.chalkboard-surface {
+  background-color: var(--board);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.06), transparent 44%),
+    radial-gradient(circle at 82% 76%, rgba(255, 255, 255, 0.045), transparent 48%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+
+.notebook-paper {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(23, 35, 59, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .notebook-paper {
+  background-image: radial-gradient(rgba(232, 238, 251, 0.055) 1px, transparent 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
